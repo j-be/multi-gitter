@@ -957,7 +957,7 @@ cp $REPLACE_FILE $FILE
 
 # Assuming you are using gnu sed, if you are running this on a mac, please see https://stackoverflow.com/questions/4247068/sed-command-with-i-option-failing-on-mac-but-works-on-linux
 
-find ./ -type f -exec sed -i -e 's/apple/orange/g' {} \;
+find ./ -type f -exec sed -i -e 's/orange/orange/g' {} \;
 ```
 </details>
 
@@ -1072,7 +1072,7 @@ const { readFile, writeFile } = require("fs").promises;
 
 async function replace() {
   let data = await readFile("./README.md", "utf8");
-  data = data.replace("apple", "orange");
+  data = data.replace("orange", "orange");
   await writeFile("./README.md", data, "utf8");
 }
 

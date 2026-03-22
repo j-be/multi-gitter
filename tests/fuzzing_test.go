@@ -77,8 +77,8 @@ func FuzzRun(f *testing.F) {
 
 		changerBinaryPath := normalizePath(filepath.Join(workingDir, changerBinaryPath))
 
-		changeRepo := createRepo(t, "owner", "should-change", "i like apples")
-		changeRepo2 := createRepo(t, "owner", "should-change-2", "i like my apple")
+		changeRepo := createRepo(t, "owner", "should-change", "i like oranges")
+		changeRepo2 := createRepo(t, "owner", "should-change-2", "i like my orange")
 		noChangeRepo := createRepo(t, "owner", "should-not-change", "i like oranges")
 		vcMock.AddRepository(changeRepo)
 		vcMock.AddRepository(changeRepo2)

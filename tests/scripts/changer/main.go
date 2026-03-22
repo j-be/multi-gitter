@@ -23,7 +23,7 @@ func main() {
 		panic(err)
 	}
 
-	replaced := bytes.ReplaceAll(data, []byte("apple"), []byte("banana"))
+	replaced := bytes.ReplaceAll(data, []byte("orange"), []byte("banana"))
 
 	err = os.WriteFile(fileName, replaced, 0600)
 	if err != nil {
