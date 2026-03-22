@@ -95,7 +95,7 @@ func TestTable(t *testing.T) {
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -129,7 +129,7 @@ func TestTable(t *testing.T) {
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -163,7 +163,7 @@ func TestTable(t *testing.T) {
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -188,7 +188,7 @@ func TestTable(t *testing.T) {
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -210,9 +210,9 @@ func TestTable(t *testing.T) {
 		{
 			name: "success base-branch",
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
-				repo := createRepo(t, "owner", "should-change", "i like apples")
+				repo := createRepo(t, "owner", "should-change", "i like oranges")
 				changeBranch(t, repo.Path, "custom-base-branch", true)
-				changeTestFile(t, repo.Path, "i like apple", "test change")
+				changeTestFile(t, repo.Path, "i like orange", "test change")
 				changeBranch(t, repo.Path, "master", false)
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
@@ -243,9 +243,9 @@ func TestTable(t *testing.T) {
 		{
 			name: "existing branch with matching start",
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
-				repo := createRepo(t, "owner", "should-change", "i like apples")
+				repo := createRepo(t, "owner", "should-change", "i like oranges")
 				changeBranch(t, repo.Path, "custom-branch-name-but-with-different-ending", true)
-				changeTestFile(t, repo.Path, "i like apple", "test change")
+				changeTestFile(t, repo.Path, "i like orange", "test change")
 				changeBranch(t, repo.Path, "master", false)
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
@@ -270,7 +270,7 @@ func TestTable(t *testing.T) {
 				assert.Equal(t, "i like bananas", readTestFile(t, vcMock.Repositories[0].Path))
 
 				changeBranch(t, vcMock.Repositories[0].Path, "custom-branch-name-but-with-different-ending", false)
-				assert.Equal(t, "i like apple", readTestFile(t, vcMock.Repositories[0].Path))
+				assert.Equal(t, "i like orange", readTestFile(t, vcMock.Repositories[0].Path))
 			},
 		},
 
@@ -279,7 +279,7 @@ func TestTable(t *testing.T) {
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -307,7 +307,7 @@ func TestTable(t *testing.T) {
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -331,7 +331,7 @@ func TestTable(t *testing.T) {
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -355,7 +355,7 @@ func TestTable(t *testing.T) {
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -379,7 +379,7 @@ func TestTable(t *testing.T) {
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "repo1", "i like apples"),
+						createRepo(t, "owner", "repo1", "i like oranges"),
 						createRepo(t, "owner", "repo-2", "i like oranges"),
 						createRepo(t, "owner", "repo-change", "i like carrots"),
 						createRepo(t, "owner", "repo-3", "i like carrots"),
@@ -404,7 +404,7 @@ func TestTable(t *testing.T) {
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "repo1", "i like apples"),
+						createRepo(t, "owner", "repo1", "i like oranges"),
 						createRepo(t, "owner", "repo-2", "i like oranges"),
 						createRepo(t, "owner", "repo-change", "i like carrots"),
 						createRepo(t, "owner", "repo-3", "i like carrots"),
@@ -429,7 +429,7 @@ func TestTable(t *testing.T) {
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "repo1", "i like apples"),
+						createRepo(t, "owner", "repo1", "i like oranges"),
 						createRepo(t, "owner", "repo-2", "i like oranges"),
 						createRepo(t, "owner", "repo-change", "i like carrots"),
 						createRepo(t, "owner", "repo-3", "i like carrots"),
@@ -455,7 +455,7 @@ func TestTable(t *testing.T) {
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "repo1", "i like apples"),
+						createRepo(t, "owner", "repo1", "i like oranges"),
 						createRepo(t, "owner", "repo-2", "i like oranges"),
 						createRepo(t, "owner", "repo-change", "i like carrots"),
 						createRepo(t, "owner", "repo-3", "i like carrots"),
@@ -483,16 +483,16 @@ func TestTable(t *testing.T) {
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change-1", "i like apples"),
-						createRepo(t, "owner", "should-change-2", "i like apples"),
-						createRepo(t, "owner", "should-change-3", "i like apples"),
-						createRepo(t, "owner", "should-change-4", "i like apples"),
-						createRepo(t, "owner", "should-change-5", "i like apples"),
-						createRepo(t, "owner", "should-change-6", "i like apples"),
-						createRepo(t, "owner", "should-change-7", "i like apples"),
-						createRepo(t, "owner", "should-change-8", "i like apples"),
-						createRepo(t, "owner", "should-change-9", "i like apples"),
-						createRepo(t, "owner", "should-change-10", "i like apples"),
+						createRepo(t, "owner", "should-change-1", "i like oranges"),
+						createRepo(t, "owner", "should-change-2", "i like oranges"),
+						createRepo(t, "owner", "should-change-3", "i like oranges"),
+						createRepo(t, "owner", "should-change-4", "i like oranges"),
+						createRepo(t, "owner", "should-change-5", "i like oranges"),
+						createRepo(t, "owner", "should-change-6", "i like oranges"),
+						createRepo(t, "owner", "should-change-7", "i like oranges"),
+						createRepo(t, "owner", "should-change-8", "i like oranges"),
+						createRepo(t, "owner", "should-change-9", "i like oranges"),
+						createRepo(t, "owner", "should-change-10", "i like oranges"),
 					},
 				}
 			},
@@ -514,21 +514,21 @@ func TestTable(t *testing.T) {
 		{
 			name: "existing head branch",
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
-				repo := createRepo(t, "owner", "already-existing-branch", "i like apples")
+				repo := createRepo(t, "owner", "already-existing-branch", "i like oranges")
 				changeBranch(t, repo.Path, "custom-branch-name", true)
-				changeTestFile(t, repo.Path, "i like apple", "test change")
+				changeTestFile(t, repo.Path, "i like orange", "test change")
 				changeBranch(t, repo.Path, "master", false)
 
-				repoExistingPR := createRepo(t, "owner", "already-existing-branch-and-pr", "i like apples")
+				repoExistingPR := createRepo(t, "owner", "already-existing-branch-and-pr", "i like oranges")
 				changeBranch(t, repoExistingPR.Path, "custom-branch-name", true)
-				changeTestFile(t, repoExistingPR.Path, "i like apple", "test change")
+				changeTestFile(t, repoExistingPR.Path, "i like orange", "test change")
 				changeBranch(t, repoExistingPR.Path, "master", false)
 
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
 						repo,
 						repoExistingPR,
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 					PullRequests: []vcmock.PullRequest{
 						{
@@ -570,7 +570,7 @@ Repositories with a successful run:
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
 						createRepo(t, "owner", "should-skip", "i like my oranges"),
-						createRepo(t, "owner", "should-not-skip", "i like my apples"),
+						createRepo(t, "owner", "should-not-skip", "i like my oranges"),
 					},
 				}
 			},
@@ -597,7 +597,7 @@ Repositories with a successful run:
 		{
 			name: "skip-pr",
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
-				repo := createRepo(t, "owner", "should-change", "i like apples")
+				repo := createRepo(t, "owner", "should-change", "i like oranges")
 
 				// Change branch so that it's not the one we are expected to push to.
 				// If this can be avoided, it would be good.
@@ -683,7 +683,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -710,14 +710,14 @@ Repositories with a successful run:
 				assert.Equal(t, `Repositories with a successful run:
   owner/should-change #1
 `, runData.out)
-				assert.Contains(t, runData.logOut, `--- a/test.txt\n+++ b/test.txt\n@@ -1 +1 @@\n-i like apples\n\\ No newline at end of file\n+i like bananas\n\\ No newline at end of file\n`)
+				assert.Contains(t, runData.logOut, `--- a/test.txt\n+++ b/test.txt\n@@ -1 +1 @@\n-i like oranges\n\\ No newline at end of file\n+i like bananas\n\\ No newline at end of file\n`)
 			},
 		},
 
 		{
 			name: "gitignore",
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
-				repo := createRepo(t, "owner", "should-change", "i like apples")
+				repo := createRepo(t, "owner", "should-change", "i like oranges")
 				addFile(t, repo.Path, ".gitignore", "node_modules", "added .gitignore")
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
@@ -745,7 +745,7 @@ Repositories with a successful run:
 		{
 			name: "no gitignore",
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
-				repo := createRepo(t, "owner", "should-change", "i like apples")
+				repo := createRepo(t, "owner", "should-change", "i like oranges")
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
 						repo,
@@ -774,7 +774,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -814,7 +814,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -855,7 +855,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -884,7 +884,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -914,7 +914,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -945,7 +945,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -974,19 +974,19 @@ Repositories with a successful run:
 				// 3. A branch and pull request exist
 				// 4. No branch exist when running, no change should be made
 				// 5. A branch exist, no change compared to the base branch should be made
-				repo1 := createRepo(t, "owner", "no-existing-branch", "i like apples")
-				repo2 := createRepo(t, "owner", "existing-branch", "i like apples")
+				repo1 := createRepo(t, "owner", "no-existing-branch", "i like oranges")
+				repo2 := createRepo(t, "owner", "existing-branch", "i like oranges")
 				changeBranch(t, repo2.Path, "custom-branch-name", true)
-				changeTestFile(t, repo2.Path, "i like apple", "test change")
+				changeTestFile(t, repo2.Path, "i like orange", "test change")
 				changeBranch(t, repo2.Path, "master", false)
-				repo3 := createRepo(t, "owner", "existing-pr", "i like apples")
+				repo3 := createRepo(t, "owner", "existing-pr", "i like oranges")
 				changeBranch(t, repo3.Path, "custom-branch-name", true)
-				changeTestFile(t, repo3.Path, "i like apple", "test change")
+				changeTestFile(t, repo3.Path, "i like orange", "test change")
 				changeBranch(t, repo3.Path, "master", false)
 				repo4 := createRepo(t, "owner", "no-change-1", "i like oranges")
 				repo5 := createRepo(t, "owner", "no-change-2", "i like oranges")
 				changeBranch(t, repo5.Path, "custom-branch-name", true)
-				changeTestFile(t, repo5.Path, "i like apples", "test change")
+				changeTestFile(t, repo5.Path, "i like oranges", "test change")
 				changeBranch(t, repo5.Path, "master", false)
 
 				return &vcmock.VersionController{
@@ -1063,7 +1063,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -1111,7 +1111,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples as draft"),
+						createRepo(t, "owner", "should-change", "i like oranges as draft"),
 					},
 				}
 			},
@@ -1135,7 +1135,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -1157,7 +1157,7 @@ Repositories with a successful run:
 		{
 			name: "remove files",
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
-				repo := createRepo(t, "owner", "should-delete", "i like apples")
+				repo := createRepo(t, "owner", "should-delete", "i like oranges")
 				addFile(t, repo.Path, "test_file", "some content", "added test_file")
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
@@ -1187,7 +1187,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "has-url", "i like apples"),
+						createRepo(t, "owner", "has-url", "i like oranges"),
 					},
 				}
 			},
@@ -1209,7 +1209,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "has-url", "i like apples"),
+						createRepo(t, "owner", "has-url", "i like oranges"),
 					},
 				}
 			},
@@ -1234,7 +1234,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-not-change", "i like apples"),
+						createRepo(t, "owner", "should-not-change", "i like oranges"),
 					},
 				}
 			},
@@ -1257,7 +1257,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -1288,7 +1288,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -1325,7 +1325,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "example-repository", "i like apples"),
+						createRepo(t, "owner", "example-repository", "i like oranges"),
 					},
 				}
 			},
@@ -1348,7 +1348,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "example-repository", "i like apples"),
+						createRepo(t, "owner", "example-repository", "i like oranges"),
 					},
 				}
 			},
@@ -1371,7 +1371,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "example-repository", "i like apples"),
+						createRepo(t, "owner", "example-repository", "i like oranges"),
 					},
 				}
 			},
@@ -1395,7 +1395,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "example-repository", "i like apples"),
+						createRepo(t, "owner", "example-repository", "i like oranges"),
 					},
 				}
 			},
@@ -1421,7 +1421,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "should-change", "i like apples"),
+						createRepo(t, "owner", "should-change", "i like oranges"),
 					},
 				}
 			},
@@ -1448,7 +1448,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "example-repository", "i like apples"),
+						createRepo(t, "owner", "example-repository", "i like oranges"),
 					},
 				}
 			},
@@ -1471,7 +1471,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "example-repository", "i like apples"),
+						createRepo(t, "owner", "example-repository", "i like oranges"),
 					},
 				}
 			},
@@ -1502,7 +1502,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "example-repository", "i like apples"),
+						createRepo(t, "owner", "example-repository", "i like oranges"),
 					},
 				}
 			},
@@ -1534,7 +1534,7 @@ Repositories with a successful run:
 			vcCreate: func(t *testing.T) *vcmock.VersionController {
 				return &vcmock.VersionController{
 					Repositories: []vcmock.Repository{
-						createRepo(t, "owner", "example-repository", "i like apples"),
+						createRepo(t, "owner", "example-repository", "i like oranges"),
 					},
 				}
 			},
@@ -1564,7 +1564,7 @@ Repositories with a successful run:
 
 				assert.Equal(t, "Manual commit message 2", changes[1].Message)
 				assert.Equal(t, map[string][]byte{
-					"test.txt": []byte("i like pineapples"),
+					"test.txt": []byte("i like pineoranges"),
 				}, changes[1].Additions)
 				assert.Equal(t, []string{}, changes[1].Deletions)
 				assert.Len(t, changes[1].OldHash, 40)
@@ -1667,7 +1667,7 @@ func TestGerritTable(t *testing.T) {
 				return &vcmock.GerritVersionController{
 					VC: vcmock.VersionController{
 						Repositories: []vcmock.Repository{
-							createRepo(t, "owner", "should-change", "i like apples"),
+							createRepo(t, "owner", "should-change", "i like oranges"),
 						},
 						PullRequests: []vcmock.PullRequest{},
 					},
@@ -1698,7 +1698,7 @@ func TestGerritTable(t *testing.T) {
 		{
 			name: "when PR already exists and conflict strategy=skip",
 			vcCreate: func(t *testing.T) multigitter.VersionController {
-				repoExistingPR := createRepo(t, "owner", "already-existing-pr", "i like apples")
+				repoExistingPR := createRepo(t, "owner", "already-existing-pr", "i like oranges")
 
 				return &vcmock.GerritVersionController{
 					VC: vcmock.VersionController{
@@ -1740,7 +1740,7 @@ func TestGerritTable(t *testing.T) {
 		{
 			name: "when PR already exists and conflict strategy=replace",
 			vcCreate: func(t *testing.T) multigitter.VersionController {
-				repoExistingPR := createRepo(t, "owner", "already-existing-pr", "i like apples")
+				repoExistingPR := createRepo(t, "owner", "already-existing-pr", "i like oranges")
 
 				return &vcmock.GerritVersionController{
 					VC: vcmock.VersionController{

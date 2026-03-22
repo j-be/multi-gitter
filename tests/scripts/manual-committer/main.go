@@ -24,7 +24,7 @@ func main() {
 		panic(err)
 	}
 
-	data = bytes.ReplaceAll(data, []byte("apple"), []byte("banana"))
+	data = bytes.ReplaceAll(data, []byte("orange"), []byte("banana"))
 	err = os.WriteFile(fileName, data, 0600)
 	if err != nil {
 		panic(err)
@@ -35,7 +35,7 @@ func main() {
 		panic(err)
 	}
 
-	data = bytes.ReplaceAll(data, []byte("banana"), []byte("pineapple"))
+	data = bytes.ReplaceAll(data, []byte("banana"), []byte("pineorange"))
 	err = os.WriteFile(fileName, data, 0600)
 	if err != nil {
 		panic(err)

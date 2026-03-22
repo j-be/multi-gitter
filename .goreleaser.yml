@@ -82,7 +82,7 @@ homebrew_casks:
       post:
         install: |
           if OS.mac?
-            system_command "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "#{staged_path}/multi-gitter"]
+            system_command "/usr/bin/xattr", args: ["-dr", "com.orange.quarantine", "#{staged_path}/multi-gitter"]
           end
 publishers:
   - name: fury.io

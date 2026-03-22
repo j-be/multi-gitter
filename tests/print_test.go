@@ -22,26 +22,26 @@ func TestPrint(t *testing.T) {
 		{
 			name:           "all",
 			args:           []string{},
-			expectedStdout: "i like apples\ni like my apple\ni like oranges\n",
+			expectedStdout: "i like oranges\ni like my orange\ni like oranges\n",
 			expectedStderr: "I LIKE APPLES\nI LIKE MY APPLE\nI LIKE ORANGES\n",
 		},
 
 		{
 			name:           "skip repo",
 			args:           []string{"--skip-repo", "owner/test-no-change"},
-			expectedStdout: "i like apples\ni like my apple\n",
+			expectedStdout: "i like oranges\ni like my orange\n",
 			expectedStderr: "I LIKE APPLES\nI LIKE MY APPLE\n",
 		},
 		{
 			name:           "include repo",
 			args:           []string{"--repo-include", "\\d$"},
-			expectedStdout: "i like apples\ni like my apple\n",
+			expectedStdout: "i like oranges\ni like my orange\n",
 			expectedStderr: "I LIKE APPLES\nI LIKE MY APPLE\n",
 		},
 		{
 			name:           "exclude repo",
 			args:           []string{"--repo-exclude", "owner/test-[a-z]+"},
-			expectedStdout: "i like apples\ni like my apple\n",
+			expectedStdout: "i like oranges\ni like my orange\n",
 			expectedStderr: "I LIKE APPLES\nI LIKE MY APPLE\n",
 		},
 	}
@@ -58,8 +58,8 @@ func TestPrint(t *testing.T) {
 			workingDir, err := os.Getwd()
 			assert.NoError(t, err)
 
-			changeRepo := createRepo(t, "owner", "test-1", "i like apples")
-			changeRepo2 := createRepo(t, "owner", "test-2", "i like my apple")
+			changeRepo := createRepo(t, "owner", "test-1", "i like oranges")
+			changeRepo2 := createRepo(t, "owner", "test-2", "i like my orange")
 			noChangeRepo := createRepo(t, "owner", "test-no-change", "i like oranges")
 			vcMock.AddRepository(changeRepo)
 			vcMock.AddRepository(changeRepo2)
